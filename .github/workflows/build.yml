@@ -10,6 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Descomprimir el codigo del mod
+        run: |
+          if [ ! -f fuente.zip ]; then
+            echo "No se encontro fuente.zip en la raiz del repositorio. Archivos:"
+            ls -la
+            exit 1
+          fi
+          unzip -o fuente.zip
+          echo "Archivos Java encontrados:"
+          find src -name "*.java"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

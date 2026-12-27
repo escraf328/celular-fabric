@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Descomprimir el codigo del mod
         run: |
@@ -18,13 +20,18 @@ jobs:
             echo "ERROR: no hay ningun archivo .zip en la raiz del repositorio."
             exit 1
           fi
-          # Se descomprimen en orden de nombre; el ultimo (fuente2, fuente3...) gana.
-          ls *.zip | sort -V | while read -r Z; do
+          # Se descomprimen del mas viejo al mas nuevo (segun cuando se subieron).
+          # El ultimo subido gana, se llame como se llame.
+          for Z in *.zip; do
+            echo "$(git log -1 --format=%ct -- "$Z") $Z"
+          done | sort -n | cut -d' ' -f2- | while IFS= read -r Z; do
             echo "Descomprimiendo: $Z"
-            unzip -o "$Z"
+            unzip -o "$Z" < /dev/null
           done
           echo "Archivos Java encontrados:"
           find src -name "*.java"
+          echo "Hora en el codigo:"
+          grep -n 'ofPattern' src/main/java/com/example/celular/client/PhoneScreen.java
 
       - uses: actions/setup-java@v4
         with:

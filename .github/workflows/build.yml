@@ -12,12 +12,15 @@ jobs:
 
       - name: Descomprimir el codigo del mod
         run: |
-          if [ ! -f fuente.zip ]; then
-            echo "No se encontro fuente.zip en la raiz del repositorio. Archivos:"
-            ls -la
+          echo "Archivos en la raiz del repositorio:"
+          ls -la
+          Z=$(ls -t *.zip 2>/dev/null | head -1)
+          if [ -z "$Z" ]; then
+            echo "ERROR: no hay ningun archivo .zip en la raiz del repositorio."
             exit 1
           fi
-          unzip -o fuente.zip
+          echo "Usando: $Z"
+          unzip -o "$Z"
           echo "Archivos Java encontrados:"
           find src -name "*.java"
 

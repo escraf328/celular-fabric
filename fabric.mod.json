@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "celular",
+  "version": "0.1.0",
+  "name": "Celular",
+  "description": "Un celular para Minecraft: pantalla de inicio estilo iPhone, contactos, llamadas, galeria y musica.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.celular.CelularMod"],
+    "client": ["com.example.celular.client.CelularClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -14,13 +14,15 @@ jobs:
         run: |
           echo "Archivos en la raiz del repositorio:"
           ls -la
-          Z=$(ls -t *.zip 2>/dev/null | head -1)
-          if [ -z "$Z" ]; then
+          if ! ls *.zip >/dev/null 2>&1; then
             echo "ERROR: no hay ningun archivo .zip en la raiz del repositorio."
             exit 1
           fi
-          echo "Usando: $Z"
-          unzip -o "$Z"
+          # Se descomprimen en orden de nombre; el ultimo (fuente2, fuente3...) gana.
+          ls *.zip | sort -V | while read -r Z; do
+            echo "Descomprimiendo: $Z"
+            unzip -o "$Z"
+          done
           echo "Archivos Java encontrados:"
           find src -name "*.java"
 
